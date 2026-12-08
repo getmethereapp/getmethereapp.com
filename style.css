@@ -126,7 +126,10 @@ p.sub { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
 .privacy-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
 /* Waitlist */
-form.waitlist { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 12px; max-width: 760px; }
+form.waitlist { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr auto; gap: 12px; max-width: 960px; }
+form.waitlist label.tester { grid-column: 1 / -1; display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+form.waitlist label.tester input { width: auto; padding: 0; }
+form.waitlist label.tester span { color: var(--muted); font-size: 14px; }
 form.waitlist input, form.waitlist select {
     font: inherit; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--line); background: #fff; width: 100%;
 }

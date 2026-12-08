@@ -176,7 +176,18 @@
                         <option value="Android">Android phone</option>
                         <option value="iPhone">iPhone</option>
                     </select>
+                    <select name="tag" aria-label="Your watch (optional)">
+                        <option value="" selected disabled>Your watch (optional)</option>
+                        <option value="No watch">No watch</option>
+                        <option value="Wear OS">⌚ Galaxy Watch / Wear OS</option>
+                        <option value="Apple Watch">⌚ Apple Watch</option>
+                        <option value="Garmin">⌚ Garmin</option>
+                        <option value="Other watch">⌚ Other watch</option>
+                    </select>
                     <button class="btn primary" type="submit">Join</button>
+                    <label class="tester"><input type="checkbox" name="tag" value="Tester">
+                        I'd like to help test before launch <span>(on Android, use your Gmail address:
+                        Google Play needs it to let you in)</span></label>
                 </form>
                 <p class="note">You'll get one email to confirm. We use your email only for GetMeThere news and
                     never share it; unsubscribe from any email. The list is kept by Buttondown
