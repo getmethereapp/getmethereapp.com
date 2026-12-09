@@ -96,7 +96,7 @@ p.sub { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
     background: var(--orange); color: #fff; font-weight: 800; margin-bottom: 10px;
 }
 
-.modes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .mode { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .mode img { aspect-ratio: 9 / 13; object-fit: cover; object-position: top; width: 100%; }
 .mode div { padding: 12px 14px 16px; }
@@ -184,3 +184,9 @@ footer a { color: var(--muted); }
 .press .watchshots img { border-radius: 50%; }
 .press .bigicon { width: 120px; border-radius: 26px; }
 @media (max-width: 700px) { .press .shots { grid-template-columns: repeat(2, 1fr); } }
+
+/* The signup under the hero until launch (12/9/26): testers first. */
+section.signup { background: var(--orange-soft, #fff3e8); }
+form.waitlist label.tester.first { font-weight: 700; font-size: 18px; }
+header.top nav a.join { background: var(--orange); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; }
+header.top nav a.join:hover { color: #fff; background: var(--orange-dark); }
