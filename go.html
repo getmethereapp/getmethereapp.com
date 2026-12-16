@@ -68,6 +68,18 @@
                     : ', ' + at.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }));
                 el('when').hidden = false;
             }
+            // 🏁 A trail with a time to beat: its whole time in seconds
+            if (v.r && /^\d{1,6}$/.test(v.s || '')) {
+                var s = +v.s, two = function (n) { return (n < 10 ? '0' : '') + n; };
+                var clock = s >= 3600 ? Math.floor(s / 3600) + ':' + two(Math.floor(s / 60) % 60) + ':' + two(s % 60)
+                    : Math.floor(s / 60) + ':' + two(s % 60);
+                el('name').textContent = '🏁 ' + (cut(v.n) || 'A trail');
+                el('who').textContent = (who || 'Someone') + ' dares you to beat their time';
+                el('when').textContent = 'Time to beat: ' + clock;
+                el('when').hidden = false;
+                el('lead').textContent = 'Follow the same trail by voice, and hear how far ahead or behind you are.';
+                el('google').textContent = 'Open the start in Google Maps';
+            }
             el('google').href = 'https://www.google.com/maps/search/?api=1&query=' + p[1] + ',' + p[2];
             var text = encodeURIComponent('https://getmethereapp.com/go' + location.hash);
             var android = /Android/i.test(navigator.userAgent);
