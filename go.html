@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>A place sent with GetMeThere</title>
+    <meta name="description" content="Walk straight there by voice, with the phone in your pocket.">
+    <meta property="og:title" content="A place sent with GetMeThere">
+    <meta property="og:description" content="Walk straight there by voice, with the phone in your pocket.">
+    <meta property="og:image" content="https://getmethereapp.com/img/icon.png">
+    <link rel="icon" href="img/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20261209b">
+    <style>
+        [hidden] { display: none !important; }
+        .place { max-width: 560px; margin: 0 auto; padding: 24px 20px 56px; text-align: center; }
+        .place h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; overflow-wrap: anywhere; }
+        .place .buttons { flex-direction: column; align-items: stretch; margin: 26px 0; }
+        .place .btn { text-align: center; }
+        .place .small { font-size: 15px; color: var(--muted); }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap"><a class="brand" href="/"><img src="img/icon.png" alt=""><span>GetMeThere</span></a></div>
+    </header>
+    <main class="place">
+        <p id="who" class="small"></p>
+        <h1 id="name">GetMeThere</h1>
+        <p id="lead">Walk straight there by voice, with the phone in your pocket.</p>
+        <div class="buttons">
+            <a class="btn primary" id="open" hidden>Open in GetMeThere</a>
+            <a class="btn ghost" href="/#waitlist">Get GetMeThere: join the waitlist</a>
+        </div>
+        <p class="small" id="after" hidden>GetMeThere is free, for Android and iPhone, and opens to everyone in early 2027.
+            Once you have it, tap the same link again and it guides you there.</p>
+        <p class="small" id="maps" hidden><a id="google" rel="noreferrer">Open in Google Maps</a></p>
+        <p class="small" id="private" hidden>The place is inside the link itself. This website doesn't see it or keep it.</p>
+    </main>
+    <script>
+        // The place comes after the # (the app's GmtLink): browsers never send that part to a
+        // website, and nothing here sends it anywhere. Shown as plain text only.
+        (function () {
+            var v = {};
+            location.hash.slice(1).split('&').forEach(function (part) {
+                var eq = part.indexOf('=');
+                if (eq < 1) return;
+                try { v[part.slice(0, eq)] = decodeURIComponent(part.slice(eq + 1)); } catch (e) { }
+            });
+            var p = /^(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)(?!\d)/.exec(v.p || '');
+            if (!p || Math.abs(p[1]) > 90 || Math.abs(p[2]) > 180) {
+                document.getElementById('lead').textContent =
+                    'There is no place in this link. Ask for it to be sent again.';
+                return;
+            }
+            function el(id) { return document.getElementById(id); }
+            function cut(s) { return s ? s.replace(/\s+/g, ' ').trim().slice(0, 60) : ''; }
+            el('name').textContent = '📍 ' + (cut(v.n) || 'A place');
+            var who = cut(v.f);
+            el('who').textContent = who ? who + ' sent you a place' : 'Someone sent you a place';
+            el('google').href = 'https://www.google.com/maps/search/?api=1&query=' + p[1] + ',' + p[2];
+            var text = encodeURIComponent('https://getmethereapp.com/go' + location.hash);
+            var android = /Android/i.test(navigator.userAgent);
+            var apple = /iPhone|iPad/i.test(navigator.userAgent);
+            if (android || apple) {
+                el('open').href = android
+                    ? 'intent://share?text=' + text + '#Intent;scheme=getmethere;package=com.getmetheregmt.app;' +
+                      'S.browser_fallback_url=' + encodeURIComponent('https://getmethereapp.com/#waitlist') + ';end'
+                    : 'getmethere://share?text=' + text;
+                el('open').hidden = false;
+            }
+            el('after').hidden = el('maps').hidden = el('private').hidden = false;
+        })();
+    </script>
+</body>
+</html>
