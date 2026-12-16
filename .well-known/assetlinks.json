@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.getmetheregmt.app",
+      "sha256_cert_fingerprints": [
+        "80:20:37:B7:A7:27:6E:06:90:DF:84:8D:23:0A:40:2A:79:FD:46:2F:53:0F:67:BA:60:34:8E:86:50:B4:11:04"
+      ]
+    }
+  }
+]
