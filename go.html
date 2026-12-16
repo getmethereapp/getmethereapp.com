@@ -17,6 +17,7 @@
         .place h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; overflow-wrap: anywhere; }
         .place .buttons { flex-direction: column; align-items: stretch; margin: 26px 0; }
         .place .btn { text-align: center; }
+        #when { font-size: 22px; font-weight: 700; margin: 0 0 12px; }
         .place .small { font-size: 15px; color: var(--muted); }
     </style>
 </head>
@@ -27,6 +28,7 @@
     <main class="place">
         <p id="who" class="small"></p>
         <h1 id="name">GetMeThere</h1>
+        <p id="when" hidden></p>
         <p id="lead">Walk straight there by voice, with the phone in your pocket.</p>
         <div class="buttons">
             <a class="btn primary" id="open" hidden>Open in GetMeThere</a>
@@ -58,6 +60,14 @@
             el('name').textContent = '📍 ' + (cut(v.n) || 'A place');
             var who = cut(v.f);
             el('who').textContent = who ? who + ' sent you a place' : 'Someone sent you a place';
+            // 🕒 When to meet: minutes since 1970, shown in this phone's own time
+            if (/^\d{1,8}$/.test(v.t || '')) {
+                var at = new Date(v.t * 60000), today = new Date();
+                var time = at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                el('when').textContent = '🕒 Meet at ' + time + (at.toDateString() === today.toDateString() ? ''
+                    : ', ' + at.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }));
+                el('when').hidden = false;
+            }
             el('google').href = 'https://www.google.com/maps/search/?api=1&query=' + p[1] + ',' + p[2];
             var text = encodeURIComponent('https://getmethereapp.com/go' + location.hash);
             var android = /Android/i.test(navigator.userAgent);
