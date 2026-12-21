@@ -32,6 +32,7 @@
         <p id="lead">Walk straight there by voice, with the phone in your pocket.</p>
         <div class="buttons">
             <a class="btn primary" id="open" hidden>Open in GetMeThere</a>
+            <a class="btn ghost" id="calendar" hidden>📅 Add to calendar</a>
             <a class="btn ghost" href="/#waitlist">Get GetMeThere: join the waitlist</a>
         </div>
         <p class="small" id="after" hidden>GetMeThere is free, for Android and iPhone, and opens to everyone in early 2027.
@@ -79,6 +80,28 @@
                 el('when').hidden = false;
                 el('lead').textContent = 'Follow the same trail by voice, and hear how far ahead or behind you are.';
                 el('google').textContent = 'Open the start in Google Maps';
+            }
+            // ✉️ Invited along a trail (to-do 64): its line is w; the place is its start
+            if (v.w && !v.r) {
+                el('name').textContent = '✉️ ' + (cut(v.n) || 'A trail');
+                el('who').textContent = (who || 'Someone') + ' invites you along a trail';
+                el('lead').textContent = 'GetMeThere guides you to the start by voice, then along the trail.';
+                el('google').textContent = 'Open the start in Google Maps';
+            }
+            // 📅 A calendar file made here, in the browser: nothing is sent anywhere
+            if (/^\d{1,8}$/.test(v.t || '') && v.t * 60000 > Date.now() - 2 * 3600000) {
+                var utc = function (d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''); };
+                var esc = function (s) { return s.replace(/[\\;,]/g, '\\$&'); };
+                var begin = new Date(v.t * 60000), end = new Date(v.t * 60000 + 3600000);
+                var title = (v.w ? '✉️ ' : '🕒 ') + (cut(v.n) || 'GetMeThere') + (who ? ', ' + who : '');
+                var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GetMeThere//Invite//EN', 'BEGIN:VEVENT',
+                    'UID:' + utc(begin) + '-' + p[1] + '_' + p[2] + '@getmethereapp.com', 'DTSTAMP:' + utc(new Date()),
+                    'DTSTART:' + utc(begin), 'DTEND:' + utc(end), 'SUMMARY:' + esc(title),
+                    'LOCATION:' + p[1] + '\\,' + p[2], 'GEO:' + p[1] + ';' + p[2],
+                    'URL:https://getmethereapp.com/go' + location.hash, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+                el('calendar').href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+                el('calendar').download = 'GetMeThere.ics';
+                el('calendar').hidden = false;
             }
             el('google').href = 'https://www.google.com/maps/search/?api=1&query=' + p[1] + ',' + p[2];
             var text = encodeURIComponent('https://getmethereapp.com/go' + location.hash);

@@ -66,6 +66,7 @@
                         <option value="Wear OS">⌚ Galaxy Watch / Wear OS</option>
                         <option value="Apple Watch">⌚ Apple Watch</option>
                         <option value="Garmin">⌚ Garmin</option>
+                        <option value="Zepp">⌚ Amazfit / Zepp</option>
                         <option value="Other watch">⌚ Other watch</option>
                     </select>
                     <button class="btn primary" type="submit">Join</button>
@@ -107,7 +108,7 @@
                 <h2>Made for what you do</h2>
                 <p class="sub">Each sport has its own mode, with the numbers and places that matter for it.</p>
                 <div class="modes">
-                    <div class="mode"><img src="img/explore.jpg" alt="Walk &amp; bike mode: get me back"><div><b>🚶 Walk &amp; bike</b><span>Walks anywhere, and the way back</span></div></div>
+                    <div class="mode"><img src="img/explore.jpg" alt="Walking: get me back"><div><b>🚶 Walking, 🏃 Running, 🚲 Biking</b><span>Out anywhere, and the way back</span></div></div>
                     <div class="mode"><img src="img/hike.jpg" alt="Hiking up Mount Monadnock on the White Dot Trail"><div><b>🥾 Hiking</b><span>Trails, the climb, and the summit</span></div></div>
                     <div class="mode"><img src="img/ski.jpg" alt="Ski runs on the map"><div><b>⛷️ Skiing</b><span>Runs, lifts, the lodge, your day's runs</span></div></div>
                     <div class="mode"><img src="img/mtb.jpg" alt="A mountain bike trail"><div><b>🚵 Mountain biking</b><span>Trails, bike parks, speed and climb</span></div></div>
@@ -120,16 +121,38 @@
             </div>
         </section>
 
-        <section class="alt">
+        <section class="alt" id="friends">
+            <div class="wrap">
+                <h2>Go together, and look back on it</h2>
+                <p class="sub">Meet at the trailhead, race a friend's time, and keep every day you went out.</p>
+                <div class="steps">
+                    <div class="step"><b>✉️ Invite a friend</b>To a pin or along a trail, on a day and time you
+                        pick. They answer ✅ I'm in, add it to their calendar, and are guided to the start.</div>
+                    <div class="step"><b>🏁 Beat my time</b>Send a trail with your time (⭐ Full). Your friend follows
+                        it by voice, free, and hears how far ahead or behind they are.</div>
+                    <div class="step"><b>🕒 Meet here at…</b>Send a place and a time. The minutes left show on the
+                        map and are said along the way.</div>
+                    <div class="step"><b>▶️ Start in one tap</b>In Hiking it starts a hike, in Running a run. On
+                        the watch too, with the phone left at home.</div>
+                    <div class="step"><b>📅 Your calendar</b>Each walk, ride, round and ski day on its day, with
+                        its numbers and its map.</div>
+                    <div class="step"><b>📣 A picture to post</b>An activity, a day or a month on one map, ready to
+                        share (⭐ Full).</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
             <div class="wrap split">
                 <div>
                     <h2>On your wrist</h2>
                     <p class="sub">The arrow, the distance and a buzz for every turn: left two taps, right three.</p>
                     <ul>
                         <li>⌚ Wear OS (Galaxy Watch, Pixel Watch and others) and ⌚ Apple Watch</li>
-                        <li>⌚ Watch only: leave the phone in the car, and the watch guides you with its own GPS
+                        <li>⌚ Without the phone: leave it in the car, and the watch guides you with its own GPS
                             and brings your trail back to the phone</li>
-                        <li>⌚ Garmin: coming soon</li>
+                        <li>▶️ Start an activity or 📍 drop a pin right on the watch</li>
+                        <li>⌚ Garmin and ⌚ Amazfit: coming soon</li>
                     </ul>
                 </div>
                 <div class="watches">
@@ -137,24 +160,41 @@
                     <img src="img/watch2.jpg" alt="The watch: arrived at the car">
                 </div>
             </div>
+            <div class="wrap">
+                <h3 id="watches">Which watch does what</h3>
+                <div class="scroll">
+                <table class="watchtable">
+                    <tr><th></th><th>⌚ Wear OS<small>Galaxy, Pixel Watch…</small></th><th>⌚ Apple Watch</th><th>⌚ Garmin<small>coming soon</small></th><th>⌚ Amazfit<small>Zepp OS, coming soon</small></th></tr>
+                    <tr><td>With</td><td>Android</td><td>iPhone</td><td>Android</td><td>Android</td></tr>
+                    <tr><td>The arrow, distance and a buzz for every turn</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>Your sport's numbers and buttons</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>⛳ The hole and the distance to the green</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>▶️ Start an activity and 📍 drop a pin on the watch, no phone needed</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>⭐ Your pins and trails on the watch, guided by its own GPS</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                    <tr><td>⭐ ⌚ Watch GPS: the phone uses the watch's GPS</td><td>✓</td><td>✓</td><td>✓</td><td>–</td></tr>
+                    <tr><td>⭐ 🔋 Watch battery saver</td><td>✓</td><td>✓</td><td>–</td><td>–</td></tr>
+                </table>
+                </div>
+                <p class="note">Other watches show the phone's notifications. ⭐ is the Full version.</p>
+            </div>
         </section>
 
-        <section>
+        <section class="alt">
             <div class="wrap">
                 <h2>See it in a minute</h2>
                 <p class="sub">Short videos, one for each sport. They play right here.</p>
                 <div class="videos">
-                    <a href="video/01.mp4" class="play" data-title="Introduction"><img src="img/video-01.jpg" alt="Video: Introduction"><i>▶</i><span>Introduction</span></a>
-                    <a href="video/02.mp4" class="play" data-title="From Google Maps"><img src="img/video-02.jpg" alt="Video: From Google Maps"><i>▶</i><span>From Google Maps</span></a>
-                    <a href="video/03.mp4" class="play" data-title="Explore"><img src="img/video-03.jpg" alt="Video: Explore"><i>▶</i><span>Explore</span></a>
-                    <a href="video/04.mp4" class="play" data-title="Skiing"><img src="img/video-04.jpg" alt="Video: Skiing"><i>▶</i><span>Skiing</span></a>
-                    <a href="video/06.mp4" class="play" data-title="Golf"><img src="img/video-06.jpg" alt="Video: Golf"><i>▶</i><span>Golf</span></a>
+                    <a href="video/01-1220.mp4" class="play" data-title="Introduction"><img src="img/video-01-1220.jpg" alt="Video: Introduction"><i>▶</i><span>Introduction</span></a>
+                    <a href="video/02-1220.mp4" class="play" data-title="From Google Maps"><img src="img/video-02.jpg" alt="Video: From Google Maps"><i>▶</i><span>From Google Maps</span></a>
+                    <a href="video/03-1220.mp4" class="play" data-title="There and back"><img src="img/video-03-1220.jpg" alt="Video: There and back"><i>▶</i><span>There and back</span></a>
+                    <a href="video/04-1220.mp4" class="play" data-title="Skiing"><img src="img/video-04-1220.jpg" alt="Video: Skiing"><i>▶</i><span>Skiing</span></a>
+                    <a href="video/06-1220.mp4" class="play" data-title="Golf"><img src="img/video-06-1220.jpg" alt="Video: Golf"><i>▶</i><span>Golf</span></a>
                 </div>
                 <p class="note"><a href="https://www.youtube.com/channel/UCEIaPkNvxhlpRVgW3nVp23Q">All the videos on YouTube →</a></p>
             </div>
         </section>
 
-        <section class="alt" id="price">
+        <section id="price">
             <div class="wrap">
                 <h2>Free to get there and back</h2>
                 <p class="sub">No subscription and no ads. Every ⭐ Full feature can be tried once, free, before you buy.</p>
@@ -166,7 +206,8 @@
                             <li>Guidance by voice to any pin, and the way back</li>
                             <li>The map, pins and folders, your trails to follow</li>
                             <li>Every sport with its basics and its first area</li>
-                            <li>Guidance on your watch</li>
+                            <li>Guidance on your watch, and ▶️ Start an activity there</li>
+                            <li>✉️ Invites, 🕒 meeting times, and taking on a friend's 🏁 time</li>
                         </ul>
                     </div>
                     <div class="card full">
@@ -175,7 +216,8 @@
                         <ul>
                             <li>📊 Stats and past days, trail altitude</li>
                             <li>⛳ Strokes, scorecards and clubs</li>
-                            <li>⌚ Watch only and Watch GPS</li>
+                            <li>⌚ Your pins and trails on the watch, and Watch GPS</li>
+                            <li>🏁 Beat my time, to send to a friend</li>
                             <li>Import and export, Google My Maps</li>
                             <li>More ski areas and courses, photo pins, icons, 🔔 reminders, 🌊 tides, posts,
                                 automatic backup</li>
@@ -185,7 +227,7 @@
             </div>
         </section>
 
-        <section>
+        <section class="alt">
             <div class="wrap">
                 <h2>Your places stay yours</h2>
                 <p class="sub">Privacy by design, not a setting.</p>

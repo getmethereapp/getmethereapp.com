@@ -108,6 +108,12 @@ p.sub { color: var(--muted); margin: 0 0 30px; max-width: 40em; }
 .split li { margin-bottom: 8px; }
 .watches { display: flex; gap: 18px; justify-content: center; }
 .watches img { width: 44%; border-radius: 50%; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); }
+.scroll { overflow-x: auto; }
+.watchtable { border-collapse: collapse; width: 100%; margin-top: 8px; background: #fff; font-size: 15px; }
+.watchtable th, .watchtable td { border: 1px solid var(--line); padding: 9px 12px; text-align: center; }
+.watchtable td:first-child { text-align: left; }
+.watchtable th { background: #f6ece4; }
+.watchtable th small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
 
 .videos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .videos figure { margin: 0; }
