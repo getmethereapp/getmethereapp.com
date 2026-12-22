@@ -52,15 +52,15 @@
                     you'll get an invitation to install it. Android: use your Gmail address.</p>
                 <form class="waitlist" id="waitlist-form" action="https://buttondown.com/api/emails/embed-subscribe/getmethere"
                       method="post" target="_blank">
-                    <label class="tester first"><input type="checkbox" name="tag" value="Tester" checked>
+                    <label class="tester first"><input type="checkbox" name="metadata__tester" value="yes" checked>
                         I'd like to help test before launch <span>(on Android, use your Gmail address:
                         Google Play needs it to let you in)</span></label>
                     <input type="email" name="email" placeholder="Your email" required>
-                    <select name="tag" aria-label="Your phone">
+                    <select name="metadata__phone" aria-label="Your phone">
                         <option value="Android">Android phone</option>
                         <option value="iPhone">iPhone</option>
                     </select>
-                    <select name="tag" aria-label="Your watch (optional)">
+                    <select name="metadata__watch" aria-label="Your watch (optional)">
                         <option value="" selected disabled>Your watch (optional)</option>
                         <option value="No watch">No watch</option>
                         <option value="Wear OS">⌚ Galaxy Watch / Wear OS</option>
@@ -254,7 +254,8 @@
     </footer>
 
     <script>
-        // Which video's link brought them (?v=hunting): kept with the sign-up as its source, nothing else (12/22/26)
+        // Which video's link brought them (?v=hunting): kept with the sign-up as its source, nothing else (12/22/26).
+        // Phone, watch and tester go as metadata__ too: Buttondown's free plan drops tags (seen 12/22/26)
         (function () {
             var v = (new URLSearchParams(location.search).get("v") || "").toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30);
             try { if (v) sessionStorage.setItem("gmt-source", v); else v = sessionStorage.getItem("gmt-source") || ""; } catch (e) {}
